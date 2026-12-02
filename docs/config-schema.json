@@ -1,4 +1,5 @@
 {
+  "$schema": "http://json-schema.org/draft-07/schema#",
   "$ref": "#/definitions/ProductionCheckConfig",
   "definitions": {
     "ProductionCheckConfig": {
@@ -18,6 +19,9 @@
             },
             {
               "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
               "additionalProperties": {
                 "type": "string"
               }
@@ -26,6 +30,9 @@
         },
         "rules": {
           "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
           "additionalProperties": {
             "type": "string",
             "enum": [
@@ -37,6 +44,9 @@
         },
         "severity": {
           "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
           "additionalProperties": {
             "type": "string",
             "enum": [
@@ -50,6 +60,9 @@
         },
         "confidence": {
           "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
           "additionalProperties": {
             "type": "string",
             "enum": [
@@ -60,22 +73,27 @@
           }
         },
         "exclude": {
+          "default": [],
           "type": "array",
           "items": {
             "type": "string"
-          },
-          "default": []
+          }
         },
         "failOn": {
-          "$ref": "#/definitions/ProductionCheckConfig/properties/severity/additionalProperties"
+          "type": "string",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "info"
+          ]
         },
         "cache": {
-          "type": "boolean",
-          "default": true
+          "default": true,
+          "type": "boolean"
         }
-      },
-      "additionalProperties": false
+      }
     }
-  },
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  }
 }

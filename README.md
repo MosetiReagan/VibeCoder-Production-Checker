@@ -68,7 +68,7 @@ This is not an ESLint replacement. It does not lint style or infer every possibl
 npm install -g production-check
 ```
 
-Requires Node.js 20 or newer on macOS, Linux, or Windows.
+Requires Node.js 20.19 or newer on macOS, Linux, or Windows.
 
 ## Quick start
 
