@@ -1,9 +1,25 @@
-import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { scanProject } from '../src/index.js';
 
 describe('scanner', () => {
+  let insecureProject: string;
+
+  beforeAll(() => {
+    insecureProject = fs.mkdtempSync(path.join(os.tmpdir(), 'production-check-insecure-'));
+    fs.cpSync('tests/fixtures/insecure-node-app', insecureProject, { recursive: true });
+    fs.mkdirSync(path.join(insecureProject, '.git'));
+    fs.writeFileSync(path.join(insecureProject, '.env'), 'FIXTURE_SETTING=example-value\n');
+  });
+
+  afterAll(() => {
+    fs.rmSync(insecureProject, { recursive: true, force: true });
+  });
+
   it('detects the known issues in the insecure Node fixture', async () => {
-    const result = await scanProject({ path: 'tests/fixtures/insecure-node-app', cache: false });
+    const result = await scanProject({ path: insecureProject, cache: false });
     const ids = new Set(result.findings.map((finding) => finding.ruleId));
     for (const id of [
       'SEC-001',
